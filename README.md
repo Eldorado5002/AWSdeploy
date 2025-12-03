@@ -12,6 +12,20 @@ sudo usermod -aG docker ubuntu
 
 **Note:** Log out and log back in after adding user to docker group.
 
+## Configure Security Group (Firewall)
+
+1. Go to **EC2 Console** → **Security Groups**
+2. Select your instance's security group
+3. Click **Edit inbound rules**
+4. Click **Add rule**
+   - Type: **HTTP**
+   - Protocol: **TCP**
+   - Port range: **80**
+   - Source: **0.0.0.0/0**
+5. Click **Save rules**
+
+**Important:** Keep both SSH (port 22) and HTTP (port 80) rules enabled.
+
 ## Clone Repository
 
 ```bash
